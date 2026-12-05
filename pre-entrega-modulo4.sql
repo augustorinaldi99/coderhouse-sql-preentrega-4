@@ -1,8 +1,7 @@
 -- PREENTREGA 4: CONSULTAS MULTICAPA PARA ANALISIS DE NEGOCIO
--- Autor: Augusto Rinaldi Davids | PostgreSQL 18
--- Ejecutar conectado a tienda, con el dataset de clases cargado en public.
+-- PostgreSQL 18. Ejecutar conectado a tienda.
 -- Antes de este archivo ejecutar preparar-vista-ventas.sql una sola vez.
--- Fuente: copia exacta de CLASES/VARIOS/ddl tienda.txt en dataset/ddl-tienda.sql.
+-- Los registros del dataset de práctica son ficticios, según confirma el titular.
 -- Las tres consultas solo leen datos existentes. No crean clientes ni ventas.
 -- preentrega_4.ventas es una vista de pedidos y detalles originales Completado.
 -- La adaptacion permite usar el nombre ventas solicitado por la consigna.
@@ -34,12 +33,11 @@ ORDER BY ingreso_total DESC, cat.nombre_categoria;
 -- LEFT JOIN conserva a todos los clientes. WHERE detecta ausencia de coincidencia
 -- comprobando id_venta, que nunca es NULL en un detalle original.
 -- COALESCE muestra cero unidades en lugar de NULL para esos clientes.
+-- Se usa el identificador interno; no se exponen nombre ni correo de contacto.
 -- Un cliente con solo pedidos cancelados, enviados o en proceso tampoco tiene
 -- una compra completada y por eso se incluye en este resultado.
 SELECT
     c.cliente_id AS id_cliente,
-    c.nombre || ' ' || c.apellido AS nombre_cliente,
-    c.email,
     COALESCE(v.cantidad, 0) AS unidades_compradas
 FROM public.clientes AS c
 LEFT JOIN preentrega_4.ventas AS v
@@ -60,13 +58,13 @@ ORDER BY c.cliente_id;
 -- HAVING compara conteos agrupados. Todos los favoritos empatados se conservan.
 -- DENSE_RANK agrega el ranking de clientes por ingreso total, tal como pide
 -- la rubrica; un empate de importes recibe la misma posicion sin dejar saltos.
+-- Se conserva el identificador interno para el análisis, sin datos de contacto.
 -- Los clientes sin compras se informan en la consulta 2, sin favorito ni ranking.
 SELECT
     DENSE_RANK() OVER (
         ORDER BY totales.ingreso_total_cliente DESC
     ) AS ranking_cliente,
     c.cliente_id AS id_cliente,
-    c.nombre || ' ' || c.apellido AS nombre_cliente,
     totales.ingreso_total_cliente,
     totales.pedidos_completados,
     p.nombre_producto AS producto_mas_comprado,

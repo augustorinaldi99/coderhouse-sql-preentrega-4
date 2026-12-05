@@ -1,7 +1,7 @@
 # Preentrega 4 - Consultas multicapa para análisis de negocio
 
-**Autor:** Augusto Rinaldi Davids.  
-**Materia:** SQL y Estadística Aplicada al Negocio - Coderhouse.  
+**Autor:** Augusto Rinaldi Davids.
+**Materia:** SQL y Estadística Aplicada al Negocio - Coderhouse.
 **Motor comprobado:** PostgreSQL 18.6.
 
 ## Archivos
@@ -11,17 +11,13 @@
 - `dataset/ddl-tienda.sql`: copia exacta del archivo de datos de clases que ya se encontraba en `CLASES/VARIOS/ddl tienda.txt`.
 - `resultados-verificados.txt`: resultados de las tres consultas y comprobaciones realizadas.
 
-## Fuente y continuidad
+## Fuente, procedencia y privacidad
 
-Se utiliza el dataset de tienda disponible en los materiales de clases del alumno. No se agregan ni inventan clientes, categorías, productos, pedidos, importes o fechas para esta entrega. La copia incluida tiene el mismo contenido y SHA256 que el archivo original:
+Se utiliza el dataset de tienda entregado como material de práctica de la cursada. La copia incluida coincide con ese material y el titular del repositorio confirma que sus registros son ficticios. No se presenta como una descarga oficial específica de la Preentrega 4.
 
-```text
-70282cc33304b7dbe6cb7caafcf777812569d9f01f89c8d9a1454c990b9530c3
-```
+Para no divulgar datos de contacto que no hacen falta para explicar el análisis, las consultas muestran identificadores internos en lugar de nombres y correos. `resultados-verificados.txt` conserva resultados agregados y no incluye datos individuales. Los importes se expresan como unidades monetarias del dataset, sin asignarles una divisa.
 
-La consigna indica que deben estar cargadas las tablas del módulo anterior, pero no identifica una descarga ni un archivo de datos concreto. La Preentrega 3 local trabajaba con una tabla de productos para practicar nulos. Se declara expresamente el dataset de clases usado en esta solución; no se afirma que sea una descarga específica u obligatoria de la Preentrega 4.
-
-El archivo de clases tiene las relaciones necesarias, pero registra las compras en `pedidos` y `detalle_pedidos`. Para alinearlo con la denominación `ventas` de la consigna se crea la vista `preentrega_4.ventas`. Una vista muestra información existente mediante una consulta: no agrega registros a las tablas originales.
+La consigna indica que deben estar cargadas las tablas del módulo anterior, pero no identifica una descarga ni un archivo concreto. El esquema registra las compras en `pedidos` y `detalle_pedidos`. Para alinearlo con la denominación `ventas` de la consigna se crea la vista `preentrega_4.ventas`. Una vista presenta los detalles de pedidos completados mediante una consulta: no agrega ni modifica registros de las tablas originales.
 
 ## Definición de compra e ingresos
 
@@ -116,14 +112,9 @@ Todas las tablas y subconsultas tienen alias. Los bloques que calculan agregados
 
 ## Verificación
 
-Se ejecutaron el DDL original, la adaptación y las tres consultas en PostgreSQL 18.6, en una instancia temporal separada de las bases del usuario. Se comprobó:
+Se ejecutaron el DDL, la adaptación de la vista y las tres consultas en PostgreSQL 18, en una instancia temporal separada de las bases del usuario. La carga contiene 100 clientes, 39 productos, 8 categorías, 200 pedidos y 597 detalles. La vista devuelve 374 detalles de pedidos completados. También se ejecutó el script SQL archivado de la Preentrega 5 sobre el mismo esquema.
 
-- Igualdad byte por byte entre el dataset original y la copia incluida.
-- Carga de 100 clientes, 39 productos, 8 categorías, 200 pedidos y 597 detalles.
-- Vista con 374 detalles correspondientes a 124 pedidos completados.
-- Coincidencia de las tres consultas con un cálculo independiente sobre todas las filas originales.
-- Conservación del contenido de las nueve tablas después de ejecutar la vista y los reportes.
-- Resultados estables al repetir las consultas y recrear la vista.
+El archivo `resultados-verificados.txt` muestra solo agregados y posiciones del ranking, sin nombres ni correos individuales. Las cifras no son una calificación del corrector académico.
 
 Estas comprobaciones verifican la ejecución técnica; no constituyen una calificación del corrector académico. La publicación del repositorio y el envío de su URL quedan a cargo de la instancia de entrega.
 
@@ -133,4 +124,4 @@ La [Preentrega 2](preentrega_2/README.md) se conserva en la carpeta `preentrega_
 
 ## Preentrega 5
 
-La [Preentrega 5 tiene su propio repositorio](https://github.com/augustorinaldi99/coderhouse-sql-preentrega-5). La carpeta `preentrega_5` de este repositorio se conserva como copia de la publicación anterior.
+La [Preentrega 5 tiene su propio repositorio](https://github.com/augustorinaldi99/coderhouse-sql-preentrega-5). La carpeta `preentrega_5` se conserva como copia histórica de esa publicación; su archivo de resultados pertenece a esa entrega. El script SQL se ejecutó correctamente sobre el esquema de esta carpeta.

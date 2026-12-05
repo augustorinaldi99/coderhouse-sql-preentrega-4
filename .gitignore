@@ -1,0 +1,30 @@
+# Secretos y credenciales locales
+.env
+.env.*
+!.env.example
+.pgpass
+pgpass.conf
+.pg_service.conf
+pg_service.conf
+credentials.*
+secrets.*
+*.pem
+*.key
+
+# Configuración local de herramientas
+.dbeaver-data-sources.xml
+.dbeaver-data-sources.json
+.metadata/
+.idea/
+.vscode/
+
+# Temporales y exportaciones locales
+*.log
+*.tmp
+*.bak
+*.backup
+*.swp
+/exports/
+/exported-data/
+/dataset/private/
+/dataset/exports/

@@ -1,4 +1,4 @@
--- ADAPTACION DEL DATASET EXISTENTE DE CLASES
+-- PREPARACION DE LA VISTA SOBRE EL DATASET DE PRACTICA
 -- Ejecutar en la base tienda, despues de cargar dataset/ddl-tienda.sql en public.
 -- Si las nueve tablas ya estan cargadas en public, no volver a insertar datos.
 -- Solo se crea una vista de lectura; no se agregan ni modifican registros.
